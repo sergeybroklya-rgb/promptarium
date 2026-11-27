@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2 7 7 1-7 3-2 7-2-7-7-3 7-1z' fill='%238b5cf6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -304,6 +304,69 @@ footer a:hover{color:var(--vio2)}
 /* адаптив */
 @media(max-width:1020px){.app{grid-template-columns:1fr}.side{position:fixed;z-index:1200;bottom:0;top:auto;left:0;right:0;height:auto;flex-direction:row;align-items:center;padding:8px 12px;border-right:none;border-top:1px solid var(--line);gap:4px}.side .logo,.snav .cap{display:none}.snav{flex-direction:row;flex:1;justify-content:center}.snav a{padding:8px 10px;font-size:12px}.snav a span,.snav .cnt{display:none}.sbottom{margin:0;flex-direction:row}.prem-card,.ptog .lb,.theme-row span{display:none}.hero{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.why{grid-template-columns:1fr}.main{padding:14px 16px 90px}.pimg{display:none}}
 @media(max-width:640px){.pgrid{grid-template-columns:1fr}.cgrid{grid-template-columns:1fr 1fr}.pod{grid-template-columns:1fr}.pod .go{justify-self:start}.wgrid{grid-template-columns:1fr 1fr}.tgrid{grid-template-columns:1fr}.modal{padding:22px 16px}.sysbar{flex-direction:row}.topbar .spill kbd{display:none}}
+
+/* ============ PREMIUM UPGRADE LAYER ============ */
+:root{--fd-d:'Inter Tight','Inter',sans-serif}
+/* типографика: Tight для заголовков, плотнее трекинг */
+.hero h1,.sec-h h2,.mtitle,.pc-t,.pod h3,.step h3,.tcard h3{font-family:var(--fd-d);letter-spacing:-.025em}
+.hero h1{font-weight:800;line-height:1.04}
+.hero h1 .gr{background:linear-gradient(100deg,#a78bfa 5%,#c084fc 40%,#e879f9 75%,#a855f7 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:sheenTx 7s ease-in-out infinite}
+@keyframes sheenTx{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+/* дорогое стекло: внутренний блик + насыщенный блюр */
+.pc,.cat,.pod,.step,.wg,.sysbar .cell,.rc,.tcard,.pstat{background-image:linear-gradient(180deg,rgba(255,255,255,.045),transparent 38%);backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);border-color:rgba(255,255,255,.07)}
+[data-theme="light"] .pc,[data-theme="light"] .cat,[data-theme="light"] .pod,[data-theme="light"] .step,[data-theme="light"] .wg,[data-theme="light"] .sysbar .cell,[data-theme="light"] .rc,[data-theme="light"] .tcard,[data-theme="light"] .pstat{background-image:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.55) 45%)}
+.panel{background-image:linear-gradient(180deg,rgba(255,255,255,.06),transparent 30%);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3)}
+.topbar,.side{backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3)}
+/* парящие свечения медленно дрейфуют */
+.amb{animation:ambdrift 26s ease-in-out infinite alternate}
+.amb.b2{animation-duration:32s;animation-delay:-8s}
+.amb.b3{animation-duration:38s;animation-delay:-16s}
+@keyframes ambdrift{from{transform:translate(0,0) scale(1)}to{transform:translate(50px,34px) scale(1.12)}}
+/* карточки: ховер с фиолетовым ореолом и верхней градиентной кромкой */
+.pc{position:relative}
+.pc::before{content:"";position:absolute;top:0;left:14%;right:14%;height:1px;background:linear-gradient(90deg,transparent,rgba(167,139,250,.55),transparent);opacity:.35;transition:opacity .3s,left .3s,right .3s}
+.pc:hover::before{opacity:1;left:4%;right:4%}
+.pc:hover{box-shadow:0 22px 54px -18px rgba(0,0,0,.6),0 0 0 1px rgba(139,92,246,.22),0 0 44px -10px rgba(139,92,246,.28);border-color:rgba(139,92,246,.4)}
+.pod::before{content:"";position:absolute;top:0;left:10%;right:10%;height:1px;background:linear-gradient(90deg,transparent,rgba(167,139,250,.8),transparent);opacity:.5}
+.pod:hover{box-shadow:0 20px 56px -18px rgba(0,0,0,.55),0 0 0 1px rgba(139,92,246,.3),0 0 54px -8px rgba(139,92,246,.32)}
+/* кнопки: живой градиент + блик */
+.btn.vio{background:linear-gradient(120deg,#7c3aed,#8b5cf6 35%,#a855f7 65%,#7c3aed);background-size:220% 100%;transition:all .35s}
+.btn.vio:hover{background-position:95% 50%;box-shadow:0 14px 38px -10px rgba(139,92,246,.7);transform:translateY(-2px)}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-20deg);transition:left .55s ease}
+.btn:hover::after{left:130%}
+/* сайдбар: активный пункт — светящаяся пилюля */
+.snav a.on{box-shadow:inset 0 0 0 1px rgba(139,92,246,.35),0 6px 22px -8px rgba(139,92,246,.45);background:linear-gradient(120deg,rgba(139,92,246,.28),rgba(168,85,247,.14))}
+.logo .lg{box-shadow:0 8px 26px -6px rgba(139,92,246,.65)}
+/* лого-искра мягко пульсирует */
+.logo .lg svg{animation:lgpulse 4s ease-in-out infinite}
+@keyframes lgpulse{0%,100%{filter:drop-shadow(0 0 4px rgba(255,255,255,.7))}50%{filter:drop-shadow(0 0 10px rgba(255,255,255,1))}}
+/* модалки: плавнее и с кромкой */
+.modal{animation:modalIn .38s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes modalIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+.modal::before{content:"";position:absolute;top:0;left:12%;right:12%;height:1px;background:linear-gradient(90deg,transparent,rgba(167,139,250,.7),transparent)}
+/* палитра — кромка сверху */
+.pal{overflow:hidden}
+.pal::before{content:"";position:absolute;top:0;left:14%;right:14%;height:1px;background:linear-gradient(90deg,transparent,rgba(167,139,250,.7),transparent)}
+.pal{position:relative}
+/* скелетоны с шиммером */
+.sk i{background:linear-gradient(90deg,var(--bg2) 25%,rgba(167,139,250,.14) 50%,var(--bg2) 75%);background-size:200% 100%;animation:sksh 1.4s linear infinite}
+@keyframes sksh{to{background-position:-200% 0}}
+/* скроллбар тоньше и фиолетовый */
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(139,92,246,.5),rgba(168,85,247,.4));border-radius:99px}
+/* фокус-кольца как в iOS */
+button:focus-visible,a:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(139,92,246,.4)}
+/* аватар в топбаре — кольцо */
+.tbtn img{box-shadow:0 0 0 2px var(--bg),0 0 14px rgba(139,92,246,.5)}
+/* премиум-карточка в сайдбаре — переливающаяся кромка */
+.prem-card{position:relative;overflow:hidden}
+.prem-card::before{content:"";position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(251,113,133,.14),transparent);transform:skewX(-18deg);animation:premshine 4.5s ease-in-out infinite}
+@keyframes premshine{0%,55%{left:-60%}90%,100%{left:130%}}
+/* hero-визуал: мягкое свечение за панелью дышит */
+.hviz .aur{animation:aurab 7s ease-in-out infinite}
+@keyframes aurab{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+
 </style>
 </head>
 <body>
@@ -745,23 +808,20 @@ window.openPrompt=async function(id){
   }
   pushRecent(id);
   window.curPrompt=p;
-  document.getElementById('mc-prompt').innerHTML='
-    <div class="mtitle">'+esc(p.title)+'</div>
-    <div class="mdesc">'+esc(p.description||'')+'</div>'
-    +(p.variables||[]).map(v=>'<div class="mvar"><label>> '+esc(v)+'</label><input type="text" id="vv-'+esc(v)+'" placeholder="значение..." oninput="updPreview()"></div>').join('')
-    +'<label style="font-family:var(--fm);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut2);display:block;margin-bottom:5px">OUTPUT // готовый промт</label>
-    <div class="mpreview" id="preview"></div>
-    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:4px">
-    <button class="btn lime" id="copybtn" style="padding:12px 22px;font-size:13px" onclick="copyPrompt(this)">
-    <svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-    <span class="cpy-t">КОПИРОВАТЬ</span></button>
-    <button class="btn" style="padding:12px 18px;font-size:13px" onclick="sharePrompt()">ССЫЛКА</button></div>
-    <div class="mtags">'+(p.tags||[]).map(t=>'<span>#'+esc(t)+'</span>').join('')+'</div>
-    <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">
-    <span style="font-family:var(--fm);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut2);display:block;text-align:center;margin-bottom:10px">EXEC // открыть в нейросети</span>
-    <div class="ai-btns">'
-    +[['ChatGPT','https://chat.openai.com/'],['Claude','https://claude.ai/'],['Gemini','https://gemini.google.com/'],['DeepSeek','https://chat.deepseek.com/'],['Grok','https://grok.com/'],['YandexGPT','https://ya.ru/ai/']].map(x=>'<button onclick="openAI(\''+x[1]+'\')">'+x[0]+'</button>').join('')
-    +'</div></div>';
+  const aiBtns=[['ChatGPT','https://chat.openai.com/'],['Claude','https://claude.ai/'],['Gemini','https://gemini.google.com/'],['DeepSeek','https://chat.deepseek.com/'],['Grok','https://grok.com/'],['YandexGPT','https://ya.ru/ai/']].map(x=>'<button onclick="openAI(\''+x[1]+'\')">'+x[0]+'</button>').join('');
+  document.getElementById('mc-prompt').innerHTML=
+    '<div class="mtitle">'+esc(p.title)+'</div>'
+    +'<div class="mdesc">'+esc(p.description||'')+'</div>'
+    +(p.variables||[]).map(v=>'<div class="mvar"><label>'+esc(v)+'</label><input type="text" id="vv-'+esc(v)+'" placeholder="значение..." oninput="updPreview()"></div>').join('')
+    +'<label style="font-family:var(--fm);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut2);display:block;margin-bottom:5px">Готовый промт</label>'
+    +'<div class="mpreview" id="preview"></div>'
+    +'<div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:4px">'
+    +'<button class="btn vio" id="copybtn" style="padding:12px 22px;font-size:13px" onclick="copyPrompt(this)"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="cpy-t">Копировать</span></button>'
+    +'<button class="btn ghost" style="padding:12px 18px;font-size:13px" onclick="sharePrompt()">Ссылка</button></div>'
+    +'<div class="mtags">'+(p.tags||[]).map(t=>'<span>#'+esc(t)+'</span>').join('')+'</div>'
+    +'<div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line)">'
+    +'<span style="font-family:var(--fm);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut2);display:block;text-align:center;margin-bottom:10px">Открыть в нейросети</span>'
+    +'<div class="ai-btns">'+aiBtns+'</div></div>';
   updPreview();openM('m-prompt');
 };
 window.updPreview=function(){
@@ -869,26 +929,25 @@ window.openProfile=function(){
   const av=currentUser.photoURL||'https://ui-avatars.com/api/?name='+encodeURIComponent(n)+'&background=6c4df6&color=fff&size=80';
   const favs=(userData.favorites||[]).map(id=>prompts.find(p=>p.id===id)).filter(Boolean);
   const hist=(userData.history||[]).map(id=>prompts.find(p=>p.id===id)).filter(Boolean);
-  const row=p=>'<div style="background:var(--bg2);border:1px solid var(--line);padding:11px 15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;transition:border-color .2s" onmouseover="this.style.borderColor='var(--lime)'" onmouseout="this.style.borderColor='var(--line)'" onclick="closeM('m-profile');openPrompt(\''+p.id+'\')"><span style="font-size:13.5px;font-weight:600">'+esc(p.title)+'</span><span style="font-size:10px;color:var(--mut2);font-family:var(--fm);text-transform:uppercase">'+esc(p.category)+'</span></div>';
-  document.getElementById('mc-profile').innerHTML='
-    <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">
-      <img src="'+av+'" style="width:64px;height:64px;border:1px solid var(--lime)">
-      <div><div class="mtitle" style="font-size:19px">'+esc(n)+'</div><div class="mdesc" style="margin:0">'+esc(currentUser.email)+'</div></div>
-    </div>
-    <div class="pstats">
-      <div class="pstat"><span class="n">'+favs.length+'</span><span class="l">избранное</span></div>
-      <div class="pstat"><span class="n">'+(userData.history||[]).length+'</span><span class="l">просмотры</span></div>
-      <div class="pstat"><span class="n" style="color:'+(isPremium?'var(--coral)':'var(--mut2)')+'">'+(isPremium?'PRO':'—')+'</span><span class="l">статус</span></div>
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
-      <button class="btn" style="padding:8px 16px;font-size:12.5px" onclick="exportData()">ЭКСПОРТ</button>'
-      +(isPremium?'':'<button class="btn" style="padding:8px 16px;font-size:12.5px;border-color:var(--coral);color:var(--coral)" onclick="closeM('m-profile');openPremium()">PREMIUM+</button>')
-      +'<button class="hbtn" onclick="logout()" style="color:var(--coral);border-color:rgba(255,106,77,.4)">ВЫЙТИ</button>
-    </div>
-    <div class="cap" style="font-family:var(--fm);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut2);margin-bottom:9px">FAVORITES // '+favs.length+'</div>'
-    +(favs.length?favs.slice(0,8).map(row).join(''):'<p style="color:var(--mut2);font-size:12.5px;margin-bottom:13px">Пусто</p>')
-    +'<div class="cap" style="font-family:var(--fm);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut2);margin:14px 0 9px">HISTORY // '+hist.length+'</div>'
-    +(hist.length?hist.slice(0,8).map(row).join(''):'<p style="color:var(--mut2);font-size:12.5px">Пусто</p>');
+  const cap=t=>'<div style="font-family:var(--fm);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut2);margin:14px 0 9px">'+t+'</div>';
+  const row=p=>'<div style="background:var(--bg2);border:1px solid var(--line);padding:11px 15px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;border-radius:12px;transition:border-color .2s" onmouseover="this.style.borderColor=\'var(--vio)\'" onmouseout="this.style.borderColor=\'var(--line)\'" onclick="closeM(\'m-profile\');openPrompt(\'\'+p.id+\'\')"><span style="font-size:13.5px;font-weight:600">'+esc(p.title)+'</span><span style="font-size:10px;color:var(--mut2);font-family:var(--fm);text-transform:uppercase">'+esc(p.category)+'</span></div>';
+  const empty='<p style="color:var(--mut2);font-size:12.5px;margin-bottom:13px">Пока пусто</p>';
+  document.getElementById('mc-profile').innerHTML=
+    '<div style="display:flex;align-items:center;gap:16px;margin-bottom:16px">'
+    +'<img src="'+av+'" style="width:64px;height:64px;border-radius:18px;border:2px solid var(--vio)">'
+    +'<div><div class="mtitle" style="font-size:19px">'+esc(n)+'</div><div class="mdesc" style="margin:0">'+esc(currentUser.email)+'</div></div></div>'
+    +'<div class="pstats">'
+    +'<div class="pstat"><span class="n">'+favs.length+'</span><span class="l">избранное</span></div>'
+    +'<div class="pstat"><span class="n">'+(userData.history||[]).length+'</span><span class="l">просмотры</span></div>'
+    +'<div class="pstat"><span class="n" style="color:'+(isPremium?'var(--coral)':'var(--mut2)')+'">'+(isPremium?'PRO':'—')+'</span><span class="l">статус</span></div></div>'
+    +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px">'
+    +'<button class="btn ghost" style="padding:8px 16px;font-size:12.5px" onclick="exportData()">Экспорт</button>'
+    +(isPremium?'':'<button class="btn" style="padding:8px 16px;font-size:12.5px;border-color:var(--coral);color:var(--coral);border-radius:99px" onclick="closeM(\'m-profile\');openPremium()">Premium+</button>')
+    +'<button class="btn ghost" style="padding:8px 16px;font-size:12.5px;color:var(--coral)" onclick="logout()">Выйти</button></div>'
+    +cap('Избранное // '+favs.length)
+    +(favs.length?favs.slice(0,8).map(row).join(''):empty)
+    +cap('История // '+hist.length)
+    +(hist.length?hist.slice(0,8).map(row).join(''):empty);
   openM('m-profile');
 };
 window.exportData=function(){
