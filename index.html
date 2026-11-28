@@ -54,7 +54,7 @@ a{cursor:pointer;color:inherit}
 .toast{background:var(--vio);color:#fff;padding:11px 20px;border-radius:14px;font-size:13.5px;font-weight:500;box-shadow:0 12px 40px -8px rgba(139,92,246,.5);animation:tin .3s cubic-bezier(.2,.9,.3,1.3);max-width:92vw;text-align:center;backdrop-filter:blur(10px)}
 .toast.bye{opacity:0;transition:opacity .3s}
 @keyframes tin{from{opacity:0;transform:translateY(-12px) scale(.95)}}
-#toTop{position:fixed;bottom:24px;right:24px;width:42px;height:42px;border-radius:13px;background:var(--panel2);border:1px solid var(--line2);color:var(--ink);z-index:900;opacity:0;transform:translateY(12px);pointer-events:none;display:flex;align-items:center;justify-content:center;transition:all var(--tr);backdrop-filter:blur(12px)}
+#toTop{position:fixed;bottom:24px;right:24px;width:42px;height:42px;border-radius:13px;background:var(--panel2);border:1px solid var(--line2);color:var(--ink);z-index:1600;opacity:0;transform:translateY(12px);pointer-events:none;display:flex;align-items:center;justify-content:center;transition:all var(--tr);backdrop-filter:blur(12px)}
 #toTop.show{opacity:1;transform:none;pointer-events:all}
 #toTop:hover{border-color:var(--vio);color:var(--vio)}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
@@ -517,7 +517,38 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:none;box-shadow
 #subBtn{transition:all .25s}
 #subBtn[data-busy]{opacity:.85;pointer-events:none}
 
+
+/* ============ CATEGORY CARDS FIX ============ */
+.cgrid{grid-template-columns:repeat(auto-fill,minmax(232px,1fr))}
+.cat{gap:11px;padding:13px 14px;align-items:center}
+.cat .nm{flex:1;min-width:0;font-size:13px;line-height:1.3}
+.cat .ct{white-space:nowrap;font-size:10px;margin-left:auto;letter-spacing:.04em}
+.cat .dots{display:none}
+.cat .ar{margin-left:2px;flex-shrink:0}
+@media(max-width:640px){
+  .cgrid{grid-template-columns:1fr 1fr;gap:9px}
+  .cat{flex-wrap:nowrap;padding:11px 11px;gap:9px}
+  .cat .idx{display:none}
+  .cat .ci{width:32px;height:32px;border-radius:10px}
+  .cat .ci svg{width:15px;height:15px}
+  .cat .nm{font-size:12px}
+  .cat .ct{display:none}
+  .cat .ar{display:none}
+}
+@media(max-width:400px){.cgrid{grid-template-columns:1fr}}
+
+
+/* SVG-звёзды рейтинга */
+.star{width:15px;height:15px;cursor:pointer;transition:transform .15s var(--spring)}
+.star:hover{transform:scale(1.3) rotate(-8deg)}
+
+
+@media(max-width:1020px){
+  #toTop{bottom:92px;right:16px;width:40px;height:40px}
+}
+
 </style>
+<base target="_blank">
 </head>
 <body>
 <div id="progress"></div>
@@ -650,9 +681,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:none;box-shadow
 </div>
 
 <!-- МОДАЛКИ -->
-<div class="mov" id="m-prompt"><div class="modal"><button class="mclose" onclick="closeM(&#39;m-prompt&#39;)">✕</button><div id="mc-prompt"></div></div></div>
+<div class="mov" id="m-prompt"><div class="modal"><button class="mclose" onclick="closeM(&#39;m-prompt&#39;)" aria-label="Закрыть"><svg class="ic" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button><div id="mc-prompt"></div></div></div>
 
-<div class="mov" id="m-auth"><div class="modal" style="max-width:420px"><button class="mclose" onclick="closeM(&#39;m-auth&#39;)">✕</button>
+<div class="mov" id="m-auth"><div class="modal" style="max-width:420px"><button class="mclose" onclick="closeM(&#39;m-auth&#39;)" aria-label="Закрыть"><svg class="ic" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   <div style="text-align:center;margin-bottom:16px">
     <div class="mtitle" id="auth-title">Вход</div>
     <div class="mdesc" id="auth-sub" style="margin:0">Войдите в Promptarium</div>
@@ -666,9 +697,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:none;box-shadow
   <p style="text-align:center;margin-top:13px;color:var(--mut);font-size:13px"><span id="a-sw-t">Нет аккаунта?</span> <a style="color:var(--vio2);cursor:pointer;font-weight:600" onclick="switchAuth()" id="a-sw-l">Зарегистрируйтесь</a></p>
 </div></div>
 
-<div class="mov" id="m-profile"><div class="modal" style="max-width:600px"><button class="mclose" onclick="closeM(&#39;m-profile&#39;)">✕</button><div id="mc-profile"></div></div></div>
+<div class="mov" id="m-profile"><div class="modal" style="max-width:600px"><button class="mclose" onclick="closeM(&#39;m-profile&#39;)" aria-label="Закрыть"><svg class="ic" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button><div id="mc-profile"></div></div></div>
 
-<div class="mov" id="m-premium"><div class="modal" style="max-width:480px"><button class="mclose" onclick="closeM(&#39;m-premium&#39;)">✕</button>
+<div class="mov" id="m-premium"><div class="modal" style="max-width:480px"><button class="mclose" onclick="closeM(&#39;m-premium&#39;)" aria-label="Закрыть"><svg class="ic" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   <div style="text-align:center">
     <svg width="44" height="44" viewBox="0 0 24 24" fill="var(--coral)" style="margin-bottom:8px"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
     <div class="mtitle" style="color:var(--coral)">Premium+</div>
@@ -682,7 +713,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:none;box-shadow
   <p style="color:var(--mut2);font-size:11px;text-align:center;margin-top:11px">Демо-режим: платёж не списывается. Для реальных оплат подключите Stripe.</p>
 </div></div>
 
-<div class="mov" id="m-about"><div class="modal" style="max-width:440px"><button class="mclose" onclick="closeM(&#39;m-about&#39;)">✕</button>
+<div class="mov" id="m-about"><div class="modal" style="max-width:440px"><button class="mclose" onclick="closeM(&#39;m-about&#39;)" aria-label="Закрыть"><svg class="ic" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   <div style="text-align:center">
     <svg width="40" height="40" viewBox="0 0 24 24" fill="url(#abg)" style="margin-bottom:8px"><defs><linearGradient id="abg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a855f7"/><stop offset="1" stop-color="#e879f9"/></linearGradient></defs><path d="M12 2l2.1 7.1L21 11l-6.9 1.9L12 20l-2.1-7.1L3 11l6.9-1.9L12 2z"/></svg>
     <div class="mtitle">Promptarium</div>
@@ -796,7 +827,7 @@ function cardHTML(p,i){
     +'<h3 class="pc-t">'+esc(p.title)+'</h3>'
     +'<div class="pc-x">'+esc(excerpt(p.template))+'</div>'
     +'<div class="pc-tags">'+(p.tags||[]).slice(0,4).map(t=>'<span onclick="event.stopPropagation();openTag(\''+esc(t)+'\')">#'+esc(t)+'</span>').join('')+'</div>'
-    +'<div class="pc-meta"><span class="stars">'+[1,2,3,4,5].map(x=>'<span class="star" data-id="'+p.id+'" data-s="'+x+'" style="color:'+(x<=r?'#ffc24b':'var(--mut2)')+'">★</span>').join('')+'</span>'
+    +'<div class="pc-meta"><span class="stars">'+[1,2,3,4,5].map(x=>'<svg class="star" data-id="'+p.id+'" data-s="'+x+'" viewBox="0 0 24 24" fill="'+(x<=r?'#fbbf24':'none')+'" stroke="'+(x<=r?'#fbbf24':'var(--mut2)')+'" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.6l2.8 6.4 6.9.6-5.2 4.6 1.5 6.8L12 17.5l-6 3.5 1.5-6.8L2.3 9.6l6.9-.6z"/></svg>').join('')+'</span>'
     +'<span class="views"><svg class="ic" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'+stableViews(p.id)+'</span></div></article>';
 }
 function bindStars(root){
